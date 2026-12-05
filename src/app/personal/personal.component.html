@@ -1,0 +1,65 @@
+<div class="contenedor-personal">
+  <h2>Gestión de Personal</h2>
+
+  <form (ngSubmit)="guardarEmpleado()" class="formulario-empleado">
+    <input
+      type="text"
+      placeholder="Nombre completo"
+      [(ngModel)]="empleadoForm.nombre"
+      name="nombre"
+      required>
+
+    <input
+      type="text"
+      placeholder="Puesto"
+      [(ngModel)]="empleadoForm.puesto"
+      name="puesto"
+      required>
+
+    <input
+      type="text"
+      placeholder="Departamento"
+      [(ngModel)]="empleadoForm.departamento"
+      name="departamento">
+
+    <button type="submit" class="btn-guardar">
+      {{ modoEdicion ? 'Actualizar' : 'Agregar' }}
+    </button>
+
+    @if (modoEdicion) {
+      <button type="button" class="btn-cancelar" (click)="limpiarFormulario()">
+        Cancelar
+      </button>
+    }
+  </form>
+
+  <table class="tabla-empleados">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Puesto</th>
+        <th>Departamento</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (emp of empleados; track emp.id) {
+        <tr>
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.nombre }}</td>
+          <td>{{ emp.puesto }}</td>
+          <td>{{ emp.departamento }}</td>
+          <td class="acciones">
+            <button class="btn-editar" (click)="editarEmpleado(emp)">Editar</button>
+            <button class="btn-eliminar" (click)="eliminarEmpleado(emp.id)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="sin-datos">No hay empleados registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

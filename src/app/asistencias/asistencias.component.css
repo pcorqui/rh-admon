@@ -1,0 +1,95 @@
+.contenedor-asistencias {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-family: sans-serif;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.selector-fecha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.selector-fecha input, .input-hora {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.tabla-asistencias {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tabla-asistencias th, .tabla-asistencias td {
+  padding: 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.tabla-asistencias th {
+  background-color: #f8f9fa;
+}
+
+.grupo-botones {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-estado {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.btn-estado.presente.seleccionado { background-color: #28a745; color: white; border-color: #28a745; }
+.btn-estado.retardo.seleccionado { background-color: #ffc107; color: #212529; border-color: #ffc107; }
+.btn-estado.falta.seleccionado { background-color: #dc3545; color: white; border-color: #dc3545; }
+
+.badge {
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge.presente { background-color: #d4edda; color: #155724; }
+.badge.retardo { background-color: #fff3cd; color: #856404; }
+.badge.falta { background-color: #f8d7da; color: #721c24; }
+.badge.sin-registrar { background-color: #e2e3e5; color: #383d41; }
+
+.pie-tabla {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-guardar-todo {
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-guardar-todo:hover {
+  background-color: #004494;
+}

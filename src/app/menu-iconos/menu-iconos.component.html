@@ -1,0 +1,12 @@
+<nav class="menu-contenedor">
+  @for (item of menuItems; track item.id) {
+    <a
+      class="menu-item" [routerLink]="item.ruta" routerLinkActive="activo">
+      <div class="icono-circulo">
+        <span class="icono">{{ item.icono }}</span>
+      </div>
+      <span class="titulo">{{ item.titulo }}</span>
+
+    </a>
+  }
+</nav>

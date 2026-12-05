@@ -1,0 +1,75 @@
+<div class="contenedor-asistencias">
+  <div class="encabezado">
+    <h2>Control de Asistencias</h2>
+
+    <div class="selector-fecha">
+      <label for="fecha">Fecha:</label>
+      <input
+        type="date"
+        id="fecha"
+        [(ngModel)]="fechaSeleccionada"
+        (change)="cargarListaDelDia()">
+    </div>
+  </div>
+
+  <table class="tabla-asistencias">
+    <thead>
+      <tr>
+        <th>Empleado</th>
+        <th>Departamento</th>
+        <th>Marcar Asistencia</th>
+        <th>Hora Entrada</th>
+        <th>Estatus</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (reg of registros; track reg.empleadoId) {
+        <tr>
+          <td><strong>{{ reg.nombre }}</strong></td>
+          <td>{{ reg.departamento }}</td>
+          <td class="grupo-botones">
+            <button
+              type="button"
+              class="btn-estado presente"
+              [class.seleccionado]="reg.estatus === 'Presente'"
+              (click)="marcarEstatus(reg, 'Presente')">
+              Presente
+            </button>
+            <button
+              type="button"
+              class="btn-estado retardo"
+              [class.seleccionado]="reg.estatus === 'Retardo'"
+              (click)="marcarEstatus(reg, 'Retardo')">
+              Retardo
+            </button>
+            <button
+              type="button"
+              class="btn-estado falta"
+              [class.seleccionado]="reg.estatus === 'Falta'"
+              (click)="marcarEstatus(reg, 'Falta')">
+              Falta
+            </button>
+          </td>
+          <td>
+            <input
+              type="time"
+              [(ngModel)]="reg.horaEntrada"
+              [disabled]="reg.estatus === 'Falta' || reg.estatus === 'Sin registrar'"
+              class="input-hora">
+          </td>
+          <td>
+            <span class="badge" [ngClass]="reg.estatus.toLowerCase().replace(' ', '-')">
+              {{ reg.estatus }}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="pie-tabla">
+    <button class="btn-guardar-todo" (click)="guardarAsistencias()">
+      Guardar Pase de Lista
+    </button>
+  </div>
+</div>
