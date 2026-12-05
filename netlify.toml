@@ -1,6 +1,6 @@
 [build]
   command = "npm run build"
-  publish = "dist/RhAdmon/browser"
+  publish = "dist/rh-admon/browser"
 
 [[redirects]]
   from = "/*"
